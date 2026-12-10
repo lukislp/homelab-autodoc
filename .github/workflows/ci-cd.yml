@@ -262,7 +262,7 @@ jobs:
     # docker-manifest-merge below stitches the two digests per image into the actual
     # multi-arch :latest/:$NEXT_VERSION tags.
     needs: [get-version, release, docker-smoke-check]
-    if: github.event_name == 'push' && needs.get-version.outputs.released == 'true'
+    if: github.event_name == 'push' && needs.release.outputs.released == 'true'
     strategy:
       fail-fast: true
       matrix:
