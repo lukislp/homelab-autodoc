@@ -1,7 +1,7 @@
 # Build context is the repo root - autodoc-server depends on the sibling
 # autodoc-core/autodoc-generator packages, and this also bakes in the built
 # React admin app (frontend/).
-FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS frontend-build
+FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS frontend-build
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
